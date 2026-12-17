@@ -8,32 +8,38 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace catalogRuleEntry {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    effectiveDate: {
-      displayName: 'EffectiveDate';
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
       multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -47,34 +53,34 @@ export namespace catalogRuleEntry {
       nullable: false;
       type: 'string';
     };
-    isicCode: {
-      displayName: 'IsicCode';
+    mappingRelation: {
+      displayName: 'MappingRelation';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    ruleCategory: {
-      displayName: 'RuleCategory';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    ruleCode: {
-      displayName: 'RuleCode';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    ruleTitle: {
-      displayName: 'RuleTitle';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    status: {
-      displayName: 'Status';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -92,30 +98,32 @@ export namespace catalogRuleEntry {
   };
 
   /**
-   * Register a new self-regulatory rule from CoNEP into the read-only reference catalog.
+   * Record a verified crosswalk edge from ASSOC-9411-PAN-CONEP.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly effectiveDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isicCode?: ActionParam.PrimitiveType<'string'> | null;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly ruleCategory: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly ruleCode: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly ruleTitle: ActionParam.PrimitiveType<'string'>;
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly status?: ActionParam.PrimitiveType<'string'> | null;
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +133,70 @@ export namespace catalogRuleEntry {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Register a new self-regulatory rule from CoNEP into the read-only reference catalog.
+     * Record a verified crosswalk edge from ASSOC-9411-PAN-CONEP.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: catalogRuleEntry.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<catalogRuleEntry.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Register a new self-regulatory rule from CoNEP into the read-only reference catalog.
+ * Record a verified crosswalk edge from ASSOC-9411-PAN-CONEP.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} [effectiveDate]
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [isicCode]
- * @param {ActionParam.PrimitiveType<"string">} ruleCategory
- * @param {ActionParam.PrimitiveType<"string">} ruleCode
- * @param {ActionParam.PrimitiveType<"string">} ruleTitle
- * @param {ActionParam.PrimitiveType<"string">} [status]
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface catalogRuleEntry extends ActionDefinition<catalogRuleEntry.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'catalogRuleEntry';
-    description: 'Register a new self-regulatory rule from CoNEP into the read-only reference catalog.';
-    displayName: 'Catalog Rule Entry';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ASSOC-9411-PAN-CONEP.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      ConepRuleCatalogEntry: {
+      Assoc9411PanConepCrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: catalogRuleEntry.ParamsDefinition;
-    rid: 'ri.action.catalog-rule-entry';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'catalog-rule-entry';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: catalogRuleEntry.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'catalogRuleEntry';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'catalog-rule-entry';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const catalogRuleEntry: catalogRuleEntry = {
-  apiName: 'catalogRuleEntry',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'catalog-rule-entry',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };

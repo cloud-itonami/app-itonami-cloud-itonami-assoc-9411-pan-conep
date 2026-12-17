@@ -1,42 +1,34 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-assoc-94-v1",
   "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiAssoc9411PanCo",
-  "ontologySha256": "fc38cf9d89e1371a2ca7a423d1681fefdd24cb773169befde9e9219cc8036065",
-  "ontologyMetadataSha256": "2227475f3456a1d89264f52816aa2d0965797d67e36ba06692bc8575292fed73",
-  "sdkTreeSha256": "1471f39b14545a993f724f1f8d307b5468e9d7f80171c740056d7513a0755ab7",
-  "fileCount": 18,
+  "ontologySha256": "66e8da3280a441b97114193192ddfc386e96679c4a7c11a41ffd1ccc25dd2553",
+  "ontologyMetadataSha256": "dcb6efc486cf1d96204b5eb82cd5cf1efc2a3504d704e745c07d34ac976fd534",
+  "sdkTreeSha256": "e21291be7089233cb671ff6b4ba13f67830ae01ab60d2902a83a4313a01efc80",
+  "fileCount": 17,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
-      "sha256": "7f38a1c11b096efc39861f6e1b6f38bea5cc017d9199fed99af663819ad04e8e"
+      "sha256": "04693d46675617d6ffacc391967a35761354c823cab6e35839a9e62bb44e486e"
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "e7882fc8f5ebc2d481056e73cec6cbd268b709b0ef686c1d838573efc055b5be"
+      "sha256": "8e6f05f09e0b0d3e116a49f6a06e4e3493c3a34777ef7dd502833ef614f21eb7"
     },
     {
       "path": "sdk/ontology/actions.ts",
-      "sha256": "78d5bcfa9be0162defec20fe082f3487fa023b503bcf2613b07f4250eb900fb8"
+      "sha256": "086a4b07bcb80a462cb8cf34ac93f890d7179780e6a469707329754b1a516aef"
     },
     {
-      "path": "sdk/ontology/actions/appendAuditLedger.ts",
-      "sha256": "f6527a2634efc3162560aec5ac4770f76e790039423ef13a0d53493bb694ad9c"
+      "path": "sdk/ontology/actions/confirmTaxonomyScheme.ts",
+      "sha256": "5709b878651e824477be0cb1cbf89857cd80f9665e35ab148718cabcfad224ba"
     },
     {
-      "path": "sdk/ontology/actions/catalogRuleEntry.ts",
-      "sha256": "b152caf7b6b753f0f7f84a9235724d0dd1aac5424e2405c051dc3b9fdde38f51"
+      "path": "sdk/ontology/actions/recordCrosswalkEdge.ts",
+      "sha256": "9c4f4beb76a9c8848ce8f1507565189c13f47d03ddbd576f474b4e928b6c86c1"
     },
     {
-      "path": "sdk/ontology/actions/establishFederationLink.ts",
-      "sha256": "0f4eef3d792060d6b9a6c9d77d43397dda0774972fbf13a8ec274d4d77fdfbed"
-    },
-    {
-      "path": "sdk/ontology/actions/registerMemberOrganization.ts",
-      "sha256": "e3fae5d1cd025169e9645987b6ed9bb4b8918a11ee4c0af58a5cae66f66c0177"
-    },
-    {
-      "path": "sdk/ontology/actions/verifyComplianceObligation.ts",
-      "sha256": "5d680e95921211a1c3a55318e99c79e2924392c7300cab8eee82168c57587543"
+      "path": "sdk/ontology/actions/registerConceptNode.ts",
+      "sha256": "7369946e40a330ecd7a5be01fe7837ae7aa44e4d0150ba819df1780021af6920"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -48,31 +40,35 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "2175e9d5729ba50d12b94e3813e96c15b13a3bcf2ec381a386623798f5fa4e6a"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "a949f4f7c3c7d8fef3adb1792e1c6685109f4440b64c0575bb815c2fa086c6b6"
+      "sha256": "a5309bfd6bc51202cf29d567ef1321e8cb1a915b86d6a3ff3562d4ef192dc53e"
     },
     {
-      "path": "sdk/ontology/objects/ConepAuditLedgerRecord.ts",
-      "sha256": "d30937b1a7932dd23fe7476ad7a82859483f51c752d06b840f4f9c92177fffed"
+      "path": "sdk/ontology/objects/Assoc9411PanConepConceptNode.ts",
+      "sha256": "3a11fada0413f7056619d9ce5d3e6ec347255df4e5d2477ab5b3bb48bcfa3550"
     },
     {
-      "path": "sdk/ontology/objects/ConepComplianceObligation.ts",
-      "sha256": "d95b294fa0bed77203168a8c841a441dacd1219db62487fcb7f474de3c6c0b78"
+      "path": "sdk/ontology/objects/Assoc9411PanConepCrosswalkEdge.ts",
+      "sha256": "8a1b0d0da7f31bca097ab212945dd57848a0271640af22faaf326a975f3fa6d2"
     },
     {
-      "path": "sdk/ontology/objects/ConepFederationLink.ts",
-      "sha256": "9cebe7b22c02a585fa0ae02b74ddb0a8ab338bf176d06d7ae17fe9b1861ccbed"
+      "path": "sdk/ontology/objects/Assoc9411PanConepReceipt.ts",
+      "sha256": "58d67ebad70c2f61c72427ba982c83e0e4c2c54db2fc98353f3e5f5c85ffacbf"
     },
     {
-      "path": "sdk/ontology/objects/ConepMemberOrganization.ts",
-      "sha256": "e084b518de33a526bfcedc71973b2b833d25473cb2c77eeacea6029a6673a8f2"
+      "path": "sdk/ontology/objects/Assoc9411PanConepSchemeEntry.ts",
+      "sha256": "ecbb1f9ce3c4a315bbb9d96a9c402bc4bbb3cf8d3a22d0c60cbbfd1e237f15da"
     },
     {
-      "path": "sdk/ontology/objects/ConepRuleCatalogEntry.ts",
-      "sha256": "6c9e12c94e144402de410f0d139ee44e2ca0f3bea1d82c0e91137e12a81b1db8"
+      "path": "sdk/ontology/objects/BunruiTaikeiScheme.ts",
+      "sha256": "a3954a88983c1804fed1da779e6be06a83cf65077b84f00fb617f824335935ca"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "9afd51075a42249539c14ac69e9ec5dafd16d50dc493af8f1cf40b61cc002942"
     },
     {
       "path": "sdk/ontology/queries.ts",
