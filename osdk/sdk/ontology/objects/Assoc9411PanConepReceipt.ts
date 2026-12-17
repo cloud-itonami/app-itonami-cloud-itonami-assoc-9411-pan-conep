@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ConepComplianceObligation } from './ConepComplianceObligation.js';
-import type { ConepFederationLink } from './ConepFederationLink.js';
-import type { ConepMemberOrganization } from './ConepMemberOrganization.js';
+import type { Assoc9411PanConepSchemeEntry } from './Assoc9411PanConepSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,29 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ConepRuleCatalogEntry {
+export namespace Assoc9411PanConepReceipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'effectiveDate'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isicCode'
-    | 'ruleCategory'
-    | 'ruleCode'
-    | 'ruleTitle'
-    | 'status'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly federationLink: $SingleLinkAccessor<ConepFederationLink>;
-    readonly memberOrganization: $SingleLinkAccessor<ConepMemberOrganization>;
-    readonly obligations: ConepComplianceObligation.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Assoc9411PanConepSchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -49,21 +52,9 @@ export namespace ConepRuleCatalogEntry {
     /**
      *   property status: active
      *
-     *   display name: 'EffectiveDate'
-     */
-    readonly effectiveDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -79,33 +70,39 @@ export namespace ConepRuleCatalogEntry {
     /**
      *   property status: active
      *
-     *   display name: 'IsicCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isicCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleCategory'
+     *   display name: 'ReceiptId'
      */
-    readonly ruleCategory: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RuleCode'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly ruleCode: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleTitle'
+     *   display name: 'RootCid'
      */
-    readonly ruleTitle: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'SchemeEntryId'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -118,38 +115,44 @@ export namespace ConepRuleCatalogEntry {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ConepRuleCatalogEntry, ConepRuleCatalogEntry.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Assoc9411PanConepReceipt, Assoc9411PanConepReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ConepRuleCatalogEntry.Props = keyof ConepRuleCatalogEntry.Props,
-  > = $Osdk.Instance<ConepRuleCatalogEntry, OPTIONS, K>;
+    K extends keyof Assoc9411PanConepReceipt.Props = keyof Assoc9411PanConepReceipt.Props,
+  > = $Osdk.Instance<Assoc9411PanConepReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ConepRuleCatalogEntry.Props = keyof ConepRuleCatalogEntry.Props,
+    K extends keyof Assoc9411PanConepReceipt.Props = keyof Assoc9411PanConepReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ConepRuleCatalogEntry extends $ObjectTypeDefinition {
+export interface Assoc9411PanConepReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ConepRuleCatalogEntry';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Assoc9411PanConepReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ConepRuleCatalogEntry.ObjectSet;
-    props: ConepRuleCatalogEntry.Props;
-    linksType: ConepRuleCatalogEntry.Links;
-    strictProps: ConepRuleCatalogEntry.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ConepRuleCatalogEntry';
-    description: 'A single self-regulatory rule or norm published by CoNEP, indexed by ISIC 9411 activity code and cataloged for compliance transparency.';
-    displayName: 'CONEP Rule Catalog Entry';
+    objectSet: Assoc9411PanConepReceipt.ObjectSet;
+    props: Assoc9411PanConepReceipt.Props;
+    linksType: Assoc9411PanConepReceipt.Links;
+    strictProps: Assoc9411PanConepReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Assoc9411PanConepReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ASSOC-9411-PAN-CONEP.';
+    displayName: 'ASSOC-9411-PAN-CONEP Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -157,20 +160,24 @@ export interface ConepRuleCatalogEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      federationLink: $ObjectMetadata.Link<ConepFederationLink, false>;
-      memberOrganization: $ObjectMetadata.Link<ConepMemberOrganization, false>;
-      obligations: $ObjectMetadata.Link<ConepComplianceObligation, true>;
+      schemeEntry: $ObjectMetadata.Link<Assoc9411PanConepSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,21 +187,9 @@ export interface ConepRuleCatalogEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EffectiveDate'
-       */
-      effectiveDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,33 +205,39 @@ export interface ConepRuleCatalogEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsicCode'
+       *   display name: 'OntologyVerificationState'
        */
-      isicCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleCategory'
+       *   display name: 'ReceiptId'
        */
-      ruleCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleCode'
+       *   display name: 'RepositoryAnchorId'
        */
-      ruleCode: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleTitle'
+       *   display name: 'RootCid'
        */
-      ruleTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'SchemeEntryId'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -249,22 +250,28 @@ export interface ConepRuleCatalogEntry extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ConepRuleCatalogEntry';
+    rid: 'ri.Assoc9411PanConepReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ConepRuleCatalogEntry = {
+export const Assoc9411PanConepReceipt = {
   type: 'object',
-  apiName: 'ConepRuleCatalogEntry',
+  apiName: 'Assoc9411PanConepReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ConepRuleCatalogEntry',
+    rid: 'ri.Assoc9411PanConepReceipt',
   },
-} satisfies ConepRuleCatalogEntry & { internalDoNotUseMetadata: { rid: string } } as ConepRuleCatalogEntry;
+} satisfies Assoc9411PanConepReceipt & { internalDoNotUseMetadata: { rid: string } } as Assoc9411PanConepReceipt;
